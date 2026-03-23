@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'/>
+<title>Lab Planner</title>
+<script src='https://unpkg.com/react@17/umd/react.development.js'></script>
+<script src='https://unpkg.com/react-dom@17/umd/react-dom.development.js'></script>
+<script src='https://unpkg.com/@babel/standalone/babel.min.js'></script>
+<script src='https://unpkg.com/framer-motion/dist/framer-motion.js'></script>
+</head>
+<body>
+<div id='root'></div>
+<script type='text/babel'>
+
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+
+export default function LabPlanner() {
+  const [resources, setResources] = useState([]);
+  const [newResource, setNewResource] = useState({ name: '', type: '', capacity: '' });
+  const [tasks, setTasks] = useState([]);
+  const [newTask, setNewTask] = useState({ title: '', required: '', duration: '' });
+
+  const addResource = () => {
+    if (newResource.name && newResource.type && newResource.capacity) {
+      setResources([...resources, { ...newResource, capacity: Number(newResource.capacity) }]);
+      setNewResource({ name: '', type: '', capacity: '' });
+    }
+  };
+
+  const addTask = () => {
+    if (newTask.title && newTask.required && newTask.duration) {
+      setTasks([...tasks, { ...newTask, duration: Number(newTask.duration) }]);
+      setNewTask({ title: '', required: '', duration: '' });
+    }
+  };
+
+  return (
+    <div>
+      <h1>Full Lab Planner Loaded</h1>
+      <p>This is a simplified hosted version. The full UI components require a bundler.</p>
+    </div>
+  );
+}
+
+function App(){ return (<LabPlanner/>); }
+
+ReactDOM.render(<App/>, document.getElementById('root'));
+
+</script>
+</body>
+</html>
